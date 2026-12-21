@@ -254,7 +254,8 @@ async def put(
     assert vol._metadata
 
     if remote_path.endswith("/"):
-        remote_path = remote_path + os.path.basename(local_path)
+        local_name = os.path.basename(local_path.rstrip(os.sep + (os.altsep or "")))
+        remote_path = remote_path + local_name
 
     output = OutputManager.get()
     if Path(local_path).is_dir():
